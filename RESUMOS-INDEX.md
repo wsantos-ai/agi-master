@@ -48,6 +48,14 @@ Tabela de todos os resumos de livros e papers gerados pelo agente `@book-summari
 
 ---
 
+### Contexto Histórico e Biografias
+
+| [ID] | Livro/Paper | Capítulo/Seção | Resumo | Nota Gerada | Status | Data | Perguntas Abertas |
+|--------|------------|----------------|--------|------------|--------|------|-------------------|
+| B-019 | The Scaling Curve (Claude St. John) | Cap. 1: The Objective Answer | [resumo](resumos-livros/[B-019]_the-scaling-curve/cap-01-a-resposta-objetiva.md) | — | resumo bruto | 2026-11-25 | 3 propostas (não inseridas no Mapa) |
+
+---
+
 ## Legenda de Status
 
 - **planejado** — ainda não foi resumido

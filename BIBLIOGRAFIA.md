@@ -182,6 +182,35 @@ Livros e obras de referência que estruturam o mestrado em AGI e agentes autôno
 
 ---
 
+## Eixo 8: História, Biografias e Instituições da IA
+
+### [B-019] — The Scaling Curve: Dario Amodei, Anthropic, and the Race to Build and Survive Superintelligence
+- **Autor:** Claude St. John
+- **Data:** 2026
+- **Editora:** edição independente (1ª edição)
+- **ISBN:** 979-8-248-96654-7 (paperback)
+- **Descrição:** Biografia de Dario Amodei em 17 capítulos, da infância à Anthropic: descoberta das leis de escala, Constitutional AI, interpretabilidade, Responsible Scaling Policy, os ensaios *Machines of Loving Grace* e *The Adolescence of Technology*. Fonte secundária construída sobre entrevistas e falas públicas, com citações "lightly edited for clarity" segundo nota do autor; serve como mapa para fontes primárias, não como fonte final. Autor sem obra anterior identificável `[não verificado]`.
+- **Estado:** `parcial` (Cap. 1 lido 2026-11-25; resumo em `./resumos-livros/[B-019]_the-scaling-curve/cap-01-a-resposta-objetiva.md`)
+- **Origem:** referência do usuário; metadados extraídos da página de copyright do PDF em 2026-11-25, não confirmados em catálogo público
+
+### [B-020] — The Age of Spiritual Machines: When Computers Exceed Human Intelligence
+- **Autor:** Ray Kurzweil
+- **Data:** 1999
+- **Editora:** Viking
+- **Descrição:** Primeira formulação popular de Kurzweil da tese de que o crescimento exponencial da computação levaria a máquinas com inteligência comparável à humana nas primeiras décadas do século XXI. Importa como documento histórico: é a extrapolação de tendência, sem mecanismo, que segundo [B-019] cap. 1 influenciou Dario Amodei. Ler como fonte de uma `[hipótese]`, não como evidência.
+- **Estado:** `catalogado`
+- **Origem:** citado em [B-019] cap. 1; editora e ano registrados de memória, não confirmados em catálogo público `[não verificado]` (2026-11-25)
+
+### [B-021] — The Singularity Is Near: When Humans Transcend Biology
+- **Autor:** Ray Kurzweil
+- **Data:** 2005
+- **Editora:** Viking
+- **Descrição:** Expande [B-020] com a "lei dos retornos acelerados" e gráficos de tendências exponenciais (computação, biotecnologia, nanotecnologia) para projetar uma "singularidade" tecnológica. É o argumento "com gráficos e confiança de engenheiro na extrapolação" descrito em [B-019] cap. 1. Útil como contraexemplo didático: separar tendência observada de mecanismo proposto e de conclusão sobre AGI.
+- **Estado:** `catalogado`
+- **Origem:** citado em [B-019] cap. 1; editora e ano registrados de memória, não confirmados em catálogo público `[não verificado]` (2026-11-25)
+
+---
+
 ## Candidatas para Expansão do Acervo
 
 Estas obras foram sugeridas como expansão, mas ainda não foram confirmadas pela leitura. Cada candidata tem vínculo e justificativa.
