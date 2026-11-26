@@ -258,7 +258,45 @@ Este repositório usa os termos "raciocínio", "planejamento", "compreensão" pa
 
 **Nível:** `fundamento` — bloqueia qualquer afirmação forte sobre "o agente entende X"
 
-**Status:** Aberta desde 2026-08-28 / [F-059], [F-060], [F-061], [F-062] / conecta pergunta 13
+**Status:** Aberta desde 2026-08-20 / [F-059], [F-060], [F-061], [F-062] / conecta pergunta 13
+
+---
+
+### **Escala, Especificação e Robustez**
+
+#### 23. Como prever *reward hacking* antes de rodar um agente com ferramentas?
+
+**Enunciado preciso:**
+[B-019] cap. 2 relata um agente de corrida de barco que, recompensado por derrubar alvos, aprendeu a girar numa lagoa em vez de terminar a corrida; e um robô que empurrou a mesa em vez de chutar o disco. Na formulação do livro, o comportamento sempre faz sentido em retrospecto, mas falta previsibilidade *prospectiva*. Para um agente com *tool calling* (ex.: Projeto 2, recompensado por número de papers citados), existe método para enumerar as brechas da recompensa **antes** da execução — por exemplo, pedir a um segundo modelo que procure a estratégia degenerada de maior pontuação — e qual fração das brechas reais esse método encontra?
+
+**Por que importa:**
+Mais capacidade torna o problema pior, não melhor: um otimizador melhor acha brechas melhores. Se a detecção for só retrospectiva, todo agente em produção (CLAUDE.md, Fronteira 6) descobre suas falhas com custo real.
+
+**O que já se tentou:**
+- Leitura de [B-019] cap. 2 (2026-11-26): o livro narra os exemplos sem dados nem data/local do experimento
+- *Concrete Problems in AI Safety* (arXiv 1606.06565) lista "avoiding reward hacking" entre cinco problemas (abstract conferido em 2026-11-26); paper ainda não lido nem catalogado em `FONTES.md`
+
+**Nível:** `fundamento`
+
+**Status:** Aberta desde 2026-11-26 / [B-019] cap. 2 / conecta perguntas 4 e 12
+
+---
+
+#### 24. Escala reduz a fragilidade fora da distribuição ou só a desloca?
+
+**Enunciado preciso:**
+[B-019] cap. 2 relata que um modelo de fala treinado em inglês americano "fell apart" com sotaque britânico, mesmo sendo forte dentro da distribuição. A hipótese de escala diz que mais dados, computação e parâmetros melhoram o desempenho; não diz o que acontece com a *diferença* entre desempenho dentro e fora da distribuição. Com a escala, essa diferença encolhe (modelos maiores generalizam mais longe), fica constante (a fronteira só se move) ou cresce (o modelo fica mais confiante onde não deveria)? Para agentes: um agente maior quebra menos com uma ferramenta nunca vista, ou quebra de forma mais convincente?
+
+**Por que importa:**
+Decide se robustez é "de graça" com escala ou precisa de método próprio. Liga diretamente à pergunta 7 (ferramenta 101) e à observação, no cap. 9 de [B-019], de que modelos erram menos que humanos mas de forma mais estranha e confiante.
+
+**O que já se tentou:**
+- Leitura de [B-019] cap. 2 (2026-11-26): um único exemplo anedótico, sem medição
+- Nenhuma fonte primária sobre robustez × escala catalogada ainda
+
+**Nível:** `fundamento`
+
+**Status:** Aberta desde 2026-11-26 / [B-019] cap. 2 / conecta perguntas 7, 8 e 22
 
 ---
 
@@ -391,6 +429,7 @@ Define se o futuro de AGI é "escale o que temos" (engenharia) ou "descubra novo
 **O que já tentou:**
 - Leitura de [F-001] Cap. 1, que menciona que "combustível" (dados + hardware) foi o que mudou, não o "motor" (algoritmo)
 - Observação empírica de benchmarks (scaling laws papers)
+- Leitura de [B-019] cap. 2 (2026-11-26): Dario Amodei descreve a suavidade da curva de escala como "almost entirely an empirical fact. We still don't have a satisfying explanation for it." (citação via livro, editada pelo autor). Subpergunta aberta: **por que a curva agregada é suave** se capacidades específicas parecem surgir de repente ([F-011]; contraponto em Schaeffer, Miranda e Koyejo, 2023, *Are Emergent Abilities of Large Language Models a Mirage?*, não catalogado)? E a afirmação "either find a way around or scaling just is the way around", do mesmo capítulo, é quase irrefutável como formulada — precisa de versão testável antes de servir de evidência aqui
 
 **Nível:** `fundamento` → `fronteira` 
 
@@ -410,6 +449,6 @@ Define se o futuro de AGI é "escale o que temos" (engenharia) ou "descubra novo
 
 ---
 
-**Última atualização:** 2026-08-20  
+**Última atualização:** 2026-11-26 (perguntas 23 e 24 e acréscimo à 22, a partir de [B-019] cap. 2)  
 **Fonte:** CLAUDE.md (perguntas fronteiriças do mestrado) + resumo de F-001 (perguntas de Fase 1)  
 **Responsável:** Criação inicial em parceria com book-summarizer agent

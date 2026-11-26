@@ -190,7 +190,7 @@ Livros e obras de referência que estruturam o mestrado em AGI e agentes autôno
 - **Editora:** edição independente (1ª edição)
 - **ISBN:** 979-8-248-96654-7 (paperback)
 - **Descrição:** Biografia de Dario Amodei em 17 capítulos, da infância à Anthropic: descoberta das leis de escala, Constitutional AI, interpretabilidade, Responsible Scaling Policy, os ensaios *Machines of Loving Grace* e *The Adolescence of Technology*. Fonte secundária construída sobre entrevistas e falas públicas, com citações "lightly edited for clarity" segundo nota do autor; serve como mapa para fontes primárias, não como fonte final. Autor sem obra anterior identificável `[não verificado]`.
-- **Estado:** `parcial` (Cap. 1 lido 2026-11-25; resumo em `./resumos-livros/[B-019]_the-scaling-curve/cap-01-a-resposta-objetiva.md`)
+- **Estado:** `parcial` (Cap. 1 lido 2026-11-25; resumo em `./resumos-livros/[B-019]_the-scaling-curve/cap-01-a-resposta-objetiva.md` · Cap. 2 lido 2026-11-26; resumo em `./resumos-livros/[B-019]_the-scaling-curve/cap-02-a-licao-amarga.md`)
 - **Origem:** referência do usuário; metadados extraídos da página de copyright do PDF em 2026-11-25, não confirmados em catálogo público
 
 ### [B-020] — The Age of Spiritual Machines: When Computers Exceed Human Intelligence
