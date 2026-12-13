@@ -1,0 +1,5 @@
+# Dependências de scripts/transcrever.py (instalar no .venv).
+# av<16: o faster-whisper 1.2.1 chama av.open(..., metadata_errors=...), argumento que o PyAV 19 não aceita
+# (falha observada em 2026-12-11 com av 19.0.2; funciona com av 15.1.0).
+faster-whisper==1.2.1
+av<16

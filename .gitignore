@@ -1,2 +1,21 @@
 files
 livros
+
+# Banco e backups do sistema de estudo: dados pessoais, não versionar automaticamente.
+dados/estudos.sqlite
+dados/estudos.sqlite-journal
+dados/estudos.sqlite-wal
+dados/estudos.sqlite-shm
+dados/backups/*
+!dados/backups/.gitkeep
+
+# Índice reconstruível
+indice/*
+!indice/.gitkeep
+
+__pycache__/
+*.pyc
+.venv/
+
+# Transcrições de aulas em vídeo e as mídias baixadas: uso pessoal de estudo, sem licença de redistribuição verificada.
+transcricoes/

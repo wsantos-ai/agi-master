@@ -166,6 +166,34 @@ Termos-chave com definição, distinções de use-case, referência a notas rela
 
 ---
 
+## Rotina diária e simulados (desde 2026-12-14)
+
+Método adaptado do projeto `abdi-concurso` em 2026-12-11. O Claude Code atua como **tutor** (sessão diária, simulado, correção) e como **desenvolvedor** do sistema de registro.
+
+- **Método completo:** [docs/rotina-de-estudo.md](docs/rotina-de-estudo.md). **Plano vigente:** [planos/plano-mestrado-v1.md](planos/plano-mestrado-v1.md). **CLI e formato JSON:** [docs/sistema.md](docs/sistema.md).
+- **Disponibilidade** (`config/perfil.json`): 30 min de segunda a quinta (sessão de tópico), sexta 30 min (consolidação), sábado simulado de 60 min + 30 de correção, domingo descanso. Sem simulado em 2026-12-19 (véspera da prova da ABDI).
+- **Sessão de tópico (30 min):** recordação (0-4) → pré-teste com 2 questões (4-7) → aula nas cinco partes, ancorada em `[F-xx]` (7-20) → fechamento com 2 objetivas + 1 discursiva Feynman (20-26) → registro (26-30). Tentativa real antes de qualquer resposta; dica = acerto assistido.
+- **Simulado de sábado:** 16 questões (10 múltipla escolha, 4 certo/errado, 2 discursivas com rubrica de 0 a 3), 60% semana / 25% revisão intercalada / 15% transferência. Caderno e gabarito em arquivos separados em `simulados/`; o gabarito não é aberto antes de "entreguei". No último sábado de cada fase, uma discursiva é o critério de passagem.
+- **Caderno de erros:** causa confirmada com o estudante (`desconhecimento`, `confusao_conceitos`, `interpretacao`, `calculo`, `gestao_tempo`, `desatencao`, `transferencia`). Erro que revela lacuna real vira pergunta no Mapa da ignorância. "Revisado" ≠ "superado".
+- **Flashcards:** escada 1, 3, 7, 14, 30, 60 dias; até 3 novos por sessão (limite diário 8). Cartão só fica `ativo` com fonte além de `modelo`; números de benchmark e de escala exigem fonte primária.
+
+### Início de cada sessão
+1. Ler `config/perfil.json` e a semana atual no plano vigente.
+2. Rodar `python scripts/estudos.py diagnostico` e `revisar`.
+3. Abrir só as fontes do tópico do dia (nota existente, resumo, trecho de `[F-xx]`), não o acervo inteiro.
+
+### Fim de cada sessão
+Gerar `sessoes/AAAA-MM-DD-<id>-<tema>.md` e o `.json` de mesmo nome, rodar `python scripts/estudos.py importar` e **só dizer que o progresso foi salvo depois do `[OK]`**. Atualizar `notas/`, `NOTAS-INDEX.md` e `MAPA-DA-IGNORANCIA.md` quando a sessão produzir nota ou lacuna.
+
+### Regras do sistema
+- `dados/estudos.sqlite` é a fonte oficial; Markdown é projeção. Nunca criar registro fictício no banco real. Tentativas e revisões nunca são apagadas.
+- Questão criada pelo tutor tem origem `gerada`. Conteúdo só do conhecimento do modelo fica `rascunho` até haver fonte verificável.
+- Nota de simulado só pela regra em `config/perfil.json` (`regra_simulado`). Sem previsão de "aprovação". Tempo não medido fica desconhecido.
+- Atraso não acumula: a sexta reordena a semana seguinte dentro da capacidade.
+- Sem cron: nada é lembrado automaticamente; não prometa notificações.
+
+---
+
 ## Princípios que Regem o Conteúdo
 
 1. **Nenhuma afirmação factual sem fonte.** Data, benchmark, modelo, citação exige `[F-xx]` em `FONTES.md`. Sem fonte = pergunta aberta no Mapa.

@@ -30,9 +30,49 @@ Livros e obras de referência que estruturam o mestrado em AGI e agentes autôno
 - **Autores:** Christopher M. Bishop
 - **Data:** 2006
 - **Editora:** Springer
-- **Descrição:** A bíblia pré-deep learning de probabilidade, redes bayesianas, Gaussian processes. Mostra o que o campo tentava antes de redes neurais tomarem conta. Importante para entender por que deep learning foi revolução (e não apenas incremento).
+- **Descrição:** A bíblia pré-deep learning de probabilidade, redes bayesianas, Gaussian processes. Mostra o que o campo tentava antes de redes neurais tomarem conta. Importante para entender por que deep learning foi revolução (e não apenas incremento). 738 páginas.
+- **Acesso:** a página do livro na Microsoft Research oferece um PDF (https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/); o arquivo não foi aberto na verificação.
 - **Estado:** `catalogado`
-- **Origem:** referência clássica em probabilidade grafical
+- **Origem:** referência clássica em probabilidade gráfica. Indicada no Cap. 5 de [B-004] como leitura de base em machine learning, junto com [B-022] (informado pelo usuário em 2026-12-11; a frase exata do capítulo não foi conferida `[não verificado]`). Editora e ano confirmados em https://www.microsoft.com/en-us/research/people/cmbishop/ em 2026-12-11.
+
+### [B-022] — Machine Learning: A Probabilistic Perspective
+- **Autor:** Kevin P. Murphy
+- **Data:** 2012
+- **Editora:** MIT Press
+- **Descrição:** O "Murphy (2012)" que o Cap. 5 de [B-004] recomenda: machine learning inteiro contado pela lente da probabilidade (modelos como distribuições, aprendizado como inferência). Par natural de [B-003]: mesma visão probabilística, cobertura mais ampla. O próprio autor o chama de "Book 0" e o atualizou em [B-023] e [B-024].
+- **Acesso:** só impresso (sem PDF gratuito na página do autor).
+- **Estado:** `catalogado`
+- **Origem:** indicado no Cap. 5 de [B-004] (informado pelo usuário em 2026-12-11; frase exata não conferida `[não verificado]`). Metadados confirmados em https://probml.github.io/pml-book/book0.html em 2026-12-11.
+
+### [B-023] — Probabilistic Machine Learning: An Introduction
+- **Autor:** Kevin P. Murphy
+- **Data:** 2022 (março)
+- **Editora:** MIT Press
+- **Descrição:** Sucessor de [B-022] ("Book 1"), reescrito para incluir deep learning moderno: fundamentos de probabilidade, modelos lineares, redes neurais, transformers. Para este mestrado, é a porta de entrada mais atual do Murphy e cobre o mesmo terreno do Cap. 5 de [B-004] com mais profundidade.
+- **Acesso:** rascunho em PDF gratuito (licença CC-BY-NC-ND) em https://probml.github.io/pml-book/book1.html; a página publica também as diferenças em relação ao livro de 2012.
+- **Estado:** `catalogado`
+- **Origem:** sucessor de [B-022], verificado em https://probml.github.io/pml-book/ em 2026-12-11.
+
+### [B-024] — Probabilistic Machine Learning: Advanced Topics
+- **Autor:** Kevin P. Murphy
+- **Data:** 2023
+- **Editora:** MIT Press
+- **Descrição:** Continuação de [B-023] ("Book 2"): inferência aproximada, modelos generativos, tomada de decisão e aprendizado por reforço. Aprofundamento para a Fase 4, não leitura de base.
+- **Acesso:** rascunho em PDF gratuito (licença CC-BY-NC-ND) em https://probml.github.io/pml-book/book2.html.
+- **Estado:** `catalogado`
+- **Origem:** continuação de [B-023], verificado em https://probml.github.io/pml-book/ em 2026-12-11.
+
+### [B-027] — Machine Learning
+- **Autor:** Tom M. Mitchell
+- **Data:** 1997
+- **Editora:** McGraw Hill (414 páginas, ISBN 0070428077)
+- **Descrição:** Livro-texto clássico de machine learning anterior à virada probabilística de [B-003] e [B-022]. É a origem da definição operacional de "aprender" que [B-004] adota na §5.1: aprendizado não é propriedade do programa sozinho, é relação entre experiência (E), tarefa (T) e medida de desempenho (P).
+- **Citação (como reproduzida em [B-004], §5.1):** "A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P, if its performance at tasks in T, as measured by P, improves with experience E."
+  - Transcrita pelo usuário a partir do livro em 2026-12-11. A página do capítulo em https://www.deeplearningbook.org/contents/ml.html voltou vazia na verificação; a frase não foi conferida no original de Mitchell nem no HTML de [B-004] `[não verificado]`.
+  - Leitura do usuário (2026-12-11): um programa só está "aprendendo" se o desempenho na tarefa melhora à medida que consome e processa mais dados ou experiências.
+- **Acesso:** a página do autor oferece o livro em PDF gratuito (http://www.cs.cmu.edu/~tom/files/MachineLearningTomMitchell.pdf) e capítulos adicionais (MLE e MAP; Naive Bayes e regressão logística; ideias-chave); errata em http://www.cs.cmu.edu/%7Etom/ml-errata.pdf.
+- **Estado:** `catalogado`
+- **Origem:** citado na §5.1 de [B-004] como Mitchell (1997), informado pelo usuário em 2026-12-11. Título, editora, ano, páginas e ISBN confirmados em http://www.cs.cmu.edu/~tom/mlbook.html em 2026-12-11.
 
 ---
 
@@ -43,7 +83,7 @@ Livros e obras de referência que estruturam o mestrado em AGI e agentes autôno
 - **Data:** 2016
 - **Editora:** MIT Press
 - **Descrição:** A referência canônica [F-001]. Cobre fundamentos teóricos de redes neurais, otimização, regularização, convoluções, recorrentes, autoencoders. Livro que define o campo. Leitura sequencial, não spot-checking.
-- **Estado:** `parcial` (Cap. 1 lido 2026-08-20)
+- **Estado:** `parcial` (Cap. 1 lido 2026-08-20; Cap. 5 em leitura em 2026-12-11, §5.1 cita [B-027], e o capítulo indica [B-003] e [B-022])
 - **Origem:** fonte primária do mestrado
 
 ### [B-005] — Neural Networks: A Comprehensive Foundation
@@ -61,6 +101,23 @@ Livros e obras de referência que estruturam o mestrado em AGI e agentes autôno
 - **Descrição:** Tratamento rigoroso de otimização convexa e não-convexa. Deep learning usa otimização não-convexa, e é fácil confundir "funciona empiricamente" com "sabemos por que funciona". Este livro separa as duas.
 - **Estado:** `catalogado`
 - **Origem:** sugerido como aprofundamento técnico de Cap. 4–8 de [B-004]
+
+### [B-025] — Neural Networks for Pattern Recognition
+- **Autor:** Christopher M. Bishop
+- **Data:** 1995
+- **Editora:** Oxford (a página do autor diz só "Oxford"; Oxford University Press segundo o conhecimento do modelo `[não verificado]`)
+- **Descrição:** Livro de redes neurais de Bishop anterior a [B-003], escrito na primeira onda das redes neurais, com tratamento estatístico. Antecedente histórico: mostra que a ponte entre redes neurais e estatística já estava montada antes do deep learning.
+- **Estado:** `catalogado`
+- **Origem:** obra de Bishop listada em https://www.microsoft.com/en-us/research/people/cmbishop/ (2026-12-11), catalogada junto com [B-003] a pedido do usuário.
+
+### [B-026] — Deep Learning: Foundations and Concepts
+- **Autores:** Christopher M. Bishop, Hugh Bishop
+- **Data:** 2024 (inferido: a página do livro não traz o ano, mas o chama de "Springer Nature's bestselling book of both 2024 and 2025" `[não verificado]`)
+- **Editora:** Springer Nature (https://link.springer.com/book/10.1007/978-3-031-45468-4)
+- **Descrição:** A visão de deep learning do autor de [B-003], escrita em linguagem atual: do básico de probabilidade a transformers e modelos generativos. Ponte entre a escola probabilística de [B-003] e [B-022] e o conteúdo das Fases 1 e 2 do mestrado. Concorrente direto de [B-004] para os fundamentos.
+- **Acesso:** a página https://www.bishopbook.com/ anuncia uma versão online gratuita (link não confirmado na verificação) e oferece soluções de exercícios (caps. 2 a 10) e errata.
+- **Estado:** `catalogado`
+- **Origem:** obra de Bishop verificada em https://www.bishopbook.com/ em 2026-12-11, catalogada a pedido do usuário.
 
 ---
 
@@ -263,7 +320,8 @@ Estas obras foram sugeridas como expansão, mas ainda não foram confirmadas pel
 
 ## Última atualização
 
-- **Data:** 2026-08-20
-- **Catálogadas:** 17 obras (7 no acervo + 10 candidatas)
+- **Data:** 2026-12-11 (anterior: 2026-08-20)
+- **Mudança:** incluídos [B-022] a [B-026] (Murphy e Bishop, indicados no Cap. 5 de [B-004]); [B-003] ganhou origem e acesso verificados. Incluído [B-027] (Mitchell 1997, citado na §5.1 de [B-004]), com a definição de aprendizado E/T/P.
+- **Catálogadas:** 17 obras em 2026-08-20 (7 no acervo + 10 candidatas); depois disso entraram [B-018] a [B-027]
 - **Eixos cobertos:** Matemática, deep learning, PLN, LLMs, raciocínio, filosofia, engenharia
 - **Próximo passo:** Confirmação de leitura de [B-001] ou [B-004] cap. 2 para gerar novas candidatas

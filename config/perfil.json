@@ -1,0 +1,65 @@
+{
+  "versao": "2026-12-11.1",
+  "fuso_horario": "America/Sao_Paulo",
+  "idioma": "pt-BR",
+  "mestrado": {
+    "nome": "Mestrado em AGI: raciocínio em agentes + ferramentas (diário de estudos)",
+    "curriculo": "CLAUDE.md, seção 'Sequência de Aprendizado' (4 fases, 20 semanas)",
+    "catalogo": "conteudos/mapa-topicos.json",
+    "inicio_rotina": "2026-12-14",
+    "fim_previsto": "2027-05-01",
+    "plano_vigente": "planos/plano-mestrado-v1.md",
+    "metodologia_origem": "Adaptada do projeto C:\\www\\abdi-concurso em 2026-12-11, a pedido do estudante",
+    "fases": [
+      {"id": "f1", "nome": "Fundamentos", "semanas": "1-4", "inicio": "2026-12-14", "fim": "2027-01-09",
+       "criterio_passagem": "Explicar por que atenção multi-cabeça supera concatenação simples, sem ler o paper."},
+      {"id": "f2", "nome": "LLMs e raciocínio em linha", "semanas": "5-8", "inicio": "2027-01-11", "fim": "2027-02-06",
+       "criterio_passagem": "Prever se um problema é resolvido melhor com CoT ou one-shot, e justificar a previsão."},
+      {"id": "f3", "nome": "Agentes e tool calling", "semanas": "9-13", "inicio": "2027-02-08", "fim": "2027-03-13",
+       "criterio_passagem": "Desenhar uma arquitetura de agente para um problema novo e justificar cada escolha."},
+      {"id": "f4", "nome": "Fronteiras de pesquisa", "semanas": "14-20", "inicio": "2027-03-15", "fim": "2027-05-01",
+       "criterio_passagem": "Identificar uma questão em aberto e propor experimento para investigá-la."}
+    ]
+  },
+  "disponibilidade": {
+    "status": "confirmado",
+    "origem": "usuario",
+    "informado_em": "2026-12-11",
+    "minutos_por_dia": {"seg": 30, "ter": 30, "qua": 30, "qui": 30, "sex": 30, "sab": 90, "dom": 0},
+    "dias_descanso": ["dom"],
+    "minutos_por_semana": 240,
+    "uso_semana": "Seg a qui: sessão de tópico (30 min). Sex: consolidação semanal (30 min).",
+    "uso_sabado": "Simulado semanal: 60 min de prova + 30 min de correção.",
+    "excecoes": [
+      {"data": "2026-12-19", "motivo": "Véspera da prova da ABDI (20/12): sem simulado do mestrado."},
+      {"data": "2026-12-14/2026-12-18", "motivo": "Última semana antes da prova da ABDI: a sessão do mestrado não pode tomar o horário do abdi-concurso."}
+    ]
+  },
+  "regra_simulado": {
+    "origem": "definida para o mestrado em 2026-12-11 (não há banca nem regra oficial)",
+    "status": "provisoria",
+    "duracao_minutos": 60,
+    "correcao_minutos": 30,
+    "composicao": {"multipla_escolha": 10, "certo_errado": 4, "discursiva": 2},
+    "alternativas_por_questao": 5,
+    "pontos": {"multipla_escolha": 1, "certo_errado": 1, "discursiva_maxima": 3},
+    "pontuacao_maxima": 20,
+    "penalizacao_erro": 0,
+    "mistura": {"conteudo_da_semana": 0.6, "revisao_intercalada": 0.25, "transferencia": 0.15},
+    "regras": "Sem consulta, sem pedir ajuda ao tutor. Marcar '?' na resposta com dúvida. Gabarito em arquivo separado, aberto só depois de 'entreguei'.",
+    "observacao": "Não existe nota de corte. O número que importa é a evolução por tópico e a taxa de acerto das respostas sem '?'."
+  },
+  "nivel_percebido": {
+    "status": "confirmado",
+    "origem": "usuario (autoavaliação na sessão S01, 2026-12-11, nota única por disciplina)",
+    "informado_em": "2026-12-11",
+    "escala": "0 = nunca vi ... 3 = uso com dúvidas ... 5 = domino",
+    "por_disciplina": {
+      "fundamentos": 2, "linguagem": 2, "transformers": 2, "llms": 2, "escala": 2, "raciocinio": 2,
+      "agentes": 2, "ferramentas": 2, "recuperacao": 2, "avaliacao": 2, "seguranca": 2, "agi": 2
+    },
+    "observacao": "No diagnóstico S01 (8 questões): Fase 1 com 1/4 (3 'não sei' em otimização e Transformer); Fases 2-3 com 3/3 objetivas (2 com '?') e discursiva de tool calling 2/3. Amostra pequena.",
+    "por_topico": {},
+    "nao_avaliados": []
+  }
+}

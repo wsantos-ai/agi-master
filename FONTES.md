@@ -15,7 +15,7 @@ Organização: por **eixo temático**, não por descoberta. Dentro de cada eixo,
 - **Data:** 2016
 - **Tipo:** Livro
 - **URL:** https://www.deeplearningbook.org/
-- **Estado:** parcial (Cap. 1 — Introdução, lido 2026-08-20)
+- **Estado:** parcial (Cap. 1 — Introdução, lido 2026-08-20; Cap. 5 — Machine Learning Basics, em leitura em 2026-12-11)
 - **Resolve:** Entender redes neurais do zero, backpropagation, otimização, e teoria por trás de modelos modernos. Fundação essencial antes de qualquer trabalho em LLMs. Cap. 1 explica gênese da representação como problema central de IA, história das três ondas (cybernetics, connectionism, deep learning), e por que profundidade importa como orçamento computacional.
 
 ### [F-002] — Deep Learning (LeCun et al.)
@@ -42,8 +42,8 @@ Organização: por **eixo temático**, não por descoberta. Dentro de cada eixo,
 - **Autores:** Ashish Vaswani, Noam Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin
 - **Data:** 2017
 - **Tipo:** Paper (NIPS 2017)
-- **URL:** https://arxiv.org/abs/1706.03762
-- **Estado:** na fila
+- **URL:** https://arxiv.org/abs/1706.03762 (texto lido via https://ar5iv.labs.arxiv.org/html/1706.03762)
+- **Estado:** parcial (seções 3.2.1 e 3.5 consultadas em 2026-12-11, sessão S01)
 - **Resolve:** Arquitetura Transformer original. Essencial. Introduz mecanismo de atenção multi-cabeça que é base de todos os LLMs modernos. Leitura obrigatória Fase 1.
 
 ### [F-005] — Self-Attention with Relative Position Representations
@@ -218,8 +218,8 @@ Organização: por **eixo temático**, não por descoberta. Dentro de cada eixo,
 - **Autores:** OpenAI
 - **Data:** 2023 (atualizado regularmente)
 - **Tipo:** Documentação oficial
-- **URL:** https://platform.openai.com/docs/guides/function-calling
-- **Estado:** na fila
+- **URL:** https://platform.openai.com/docs/guides/function-calling (redireciona com 301 para https://developers.openai.com/api/docs/guides/function-calling, verificado em 2026-12-11)
+- **Estado:** parcial (seções "The tool calling flow" e "Handling function calls" consultadas em 2026-12-11, sessão S01)
 - **Resolve:** Como GPT-4/4-turbo faz function calling. Prático, com exemplos. Essencial para Projeto 1.
 
 ### [F-025] — JSON Mode e Structured Output (OpenAI)

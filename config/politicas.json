@@ -1,0 +1,35 @@
+{
+  "versao": "2026-12-11.1",
+  "versao_anterior": "2026-10-08.1 (copiada do abdi-concurso)",
+  "observacao": "Parâmetros operacionais iniciais e ajustáveis; não são valores cientificamente ótimos.",
+  "flashcards": {
+    "politica_id": "escada-v1",
+    "escada_dias": [1, 3, 7, 14, 30, 60],
+    "errei": "volta ao estágio 1; vence no dia seguinte",
+    "dificil": "mantém estágio; metade do intervalo arredondada para cima; mínimo 1 dia",
+    "bom": "avança 1 estágio; primeira avaliação usa o 1º intervalo",
+    "facil": "avança 2 estágios; primeira avaliação usa o 2º intervalo",
+    "limite_novos_por_dia": 8,
+    "orcamento_revisao_minutos_por_dia": 4,
+    "motivo_ajuste": "Sessão de 30 min: no máximo 3 cartões novos por sessão de tópico e 4 min de recordação no início; a revisão grande fica para a sexta."
+  },
+  "discursivas": {
+    "limiar_acerto": 0.7,
+    "rubrica_padrao_maxima": 3,
+    "rubrica_padrao": "1 ponto por critério: (a) mecanismo correto, (b) exemplo ou contraexemplo próprio, (c) limite ou condição de falha declarado.",
+    "observacao": "Nota abaixo do limiar entra no caderno de erros como qualquer erro."
+  },
+  "prioridade": {
+    "formula_id": "prioridade-v1",
+    "peso_relevancia": 0.5,
+    "peso_urgencia": 0.5,
+    "componentes_relevancia": {"pre_requisito": 0.4, "criterio_passagem": 0.3, "pergunta_aberta_ligada": 0.3},
+    "componentes_urgencia": {"erros": 0.4, "revisoes_vencidas": 0.2, "pouca_exposicao": 0.2, "dificuldade_declarada": 0.2},
+    "dados_ausentes": "redistribuir pesos entre componentes disponíveis e marcar baixa confiança"
+  },
+  "alocacao_tempo": {
+    "fracao_prioridades": 0.7,
+    "fracao_cobertura": 0.3,
+    "margem_imprevistos": 0.1
+  }
+}

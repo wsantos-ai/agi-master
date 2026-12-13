@@ -37,6 +37,15 @@ c:\www\agi-master\
 │   ├── retrieval-augmented-generation.md
 │   └── ... (continue para ~30-40 notas)
 │
+├── 📁 config/                      ← perfil.json (ritmo, fases, regra do simulado) e politicas.json
+├── 📁 conteudos/                   ← mapa-topicos.json (catálogo de tópicos com IDs estáveis)
+├── 📁 planos/                      ← plano vigente da rotina diária (plano-mestrado-v1.md)
+├── 📁 sessoes/                     ← registro de cada sessão (.md + .json de importação)
+├── 📁 simulados/                   ← caderno e gabarito (separados) de cada sábado
+├── 📁 docs/                        ← rotina-de-estudo.md (método) e sistema.md (CLI)
+├── 📁 scripts/, tests/             ← CLI estudos.py (SQLite) e testes
+├── 📁 dados/                       ← estudos.sqlite (fonte oficial, fora do git), migracoes/, backups/
+│
 ├── 📁 projetos/                    ← Código e experimentos práticos
 │   ├── projeto-01-agente-diagnostico/
 │   ├── projeto-02-pesquisa-literaria/

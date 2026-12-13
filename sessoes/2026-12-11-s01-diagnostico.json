@@ -1,0 +1,157 @@
+{
+  "tipo": "sessao",
+  "evento_id": "sessao-2026-12-11-s01",
+  "versao_formato": 1,
+  "sessao": {
+    "id": "s01-2026-12-11",
+    "data": "2026-12-11",
+    "tipo": "diagnostico",
+    "titulo": "Diagnóstico inicial: autoavaliação + 8 questões (F1 a F3)",
+    "plano_ref": "planos/plano-mestrado-v1.md v1, semana 1, bloco de segunda 14/12 (antecipado para 11/12)",
+    "minutos_medidos": null,
+    "observacao": "Início 14:57:16 (relógio do sistema). Autoavaliação: nota 2 em todas as 12 disciplinas. Questões: 4/8 acertos (2 com '?'), 3 'não sei' (backprop/otimização e Transformer), discursiva 2/3 (abaixo do limiar 0,7). Fontes ext-oficial conferidas nesta sessão: arXiv 1706.03762 (ar5iv, seções 3.2.1 e 3.5) e guia de function calling da OpenAI.",
+    "registro_md": "sessoes/2026-12-11-s01-diagnostico.md"
+  },
+  "questoes": [
+    {
+      "id": "q-g-s01-backprop-01", "versao": 1, "origem": "gerada", "topico": "f1-backpropagacao",
+      "tipo": "multipla_escolha",
+      "enunciado": "O algoritmo de backpropagation serve para:",
+      "alternativas": {
+        "A": "encontrar diretamente os pesos ótimos da rede, sem iterações",
+        "B": "calcular o gradiente da perda em relação a cada parâmetro, aplicando a regra da cadeia da saída para a entrada",
+        "C": "escolher automaticamente a arquitetura da rede",
+        "D": "normalizar as entradas para acelerar o treino",
+        "E": "evitar overfitting desligando neurônios aleatoriamente"
+      },
+      "resposta": "B", "fonte_gabarito": "tutor", "status": "rascunho",
+      "justificativa": "Backprop calcula gradientes; quem atualiza os pesos é o otimizador (ex.: descida de gradiente). E descreve dropout; D, normalização.",
+      "fontes": [{"rotulo": "modelo", "nota": "[F-001] cap. 6 a conferir"}]
+    },
+    {
+      "id": "q-g-s01-learning-rate-01", "versao": 1, "origem": "gerada", "topico": "f1-descida-gradiente",
+      "tipo": "multipla_escolha",
+      "enunciado": "Durante o treino, a perda oscila cada vez mais e acaba divergindo. A causa mais provável é:",
+      "alternativas": {
+        "A": "poucos dados de validação",
+        "B": "uma rede com camadas demais",
+        "C": "a função de ativação ReLU",
+        "D": "uma learning rate alta demais",
+        "E": "um batch size grande demais"
+      },
+      "resposta": "D", "fonte_gabarito": "tutor", "status": "rascunho",
+      "justificativa": "Passo grande demais 'pula' o mínimo: cada atualização ultrapassa o vale e cai mais alto do outro lado, e a perda cresce.",
+      "fontes": [{"rotulo": "modelo", "nota": "[F-001] cap. 4 e 8 a conferir"}]
+    },
+    {
+      "id": "q-g-s01-attn-sqrt-dk-01", "versao": 1, "origem": "gerada", "topico": "f1-atencao-multi-cabeca",
+      "tipo": "multipla_escolha",
+      "enunciado": "Na scaled dot-product attention, os produtos escalares são divididos por √dₖ para:",
+      "alternativas": {
+        "A": "evitar que valores grandes empurrem o softmax para regiões de gradiente muito pequeno",
+        "B": "reduzir o número de parâmetros da camada",
+        "C": "garantir que a matriz de atenção seja simétrica",
+        "D": "substituir a necessidade de positional encoding",
+        "E": "permitir que cada cabeça use uma dimensão diferente"
+      },
+      "resposta": "A", "fonte_gabarito": "tutor", "status": "validada",
+      "justificativa": "Vaswani et al., seção 3.2.1: 'for large values of d_k, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients'.",
+      "fontes": [{"rotulo": "ext-oficial", "url": "https://ar5iv.labs.arxiv.org/html/1706.03762", "consultado_em": "2026-12-11", "nota": "[F-004] seção 3.2.1"}]
+    },
+    {
+      "id": "q-g-s01-pe-permutacao-01", "versao": 1, "origem": "gerada", "topico": "f1-position-encoding",
+      "tipo": "certo_errado",
+      "enunciado": "Sem codificação posicional, a self-attention trata a entrada como um conjunto: se você embaralhar os tokens, as saídas apenas saem embaralhadas na mesma ordem, sem mudar de valor.",
+      "resposta": "C", "fonte_gabarito": "tutor", "status": "validada",
+      "justificativa": "Certo. A equação da atenção (seção 3.2.1) compara cada token com todos os outros sem olhar posição; por isso a seção 3.5 diz que é preciso 'inject some information about the relative or absolute position of the tokens'. A equivariância à permutação é consequência da equação, não frase do paper.",
+      "fontes": [{"rotulo": "ext-oficial", "url": "https://ar5iv.labs.arxiv.org/html/1706.03762", "consultado_em": "2026-12-11", "nota": "[F-004] seções 3.2.1 e 3.5"}]
+    },
+    {
+      "id": "q-g-s01-temperatura-01", "versao": 1, "origem": "gerada", "topico": "f2-geracao-sampling",
+      "tipo": "multipla_escolha",
+      "enunciado": "Ao gerar texto, reduzir a temperatura até perto de zero faz o modelo:",
+      "alternativas": {
+        "A": "gerar textos mais longos",
+        "B": "ignorar o prompt",
+        "C": "sortear tokens de forma uniforme",
+        "D": "aumentar a diversidade das respostas",
+        "E": "se aproximar da escolha gulosa (greedy), sempre pegando o token mais provável"
+      },
+      "resposta": "E", "fonte_gabarito": "tutor", "status": "rascunho",
+      "justificativa": "Dividir os logits por T pequeno acentua a diferença entre eles; no limite, toda a massa vai para o token mais provável. C é o que acontece com T muito alto.",
+      "fontes": [{"rotulo": "modelo", "nota": "fonte de sampling ainda não catalogada em FONTES.md"}]
+    },
+    {
+      "id": "q-g-s01-cot-escala-01", "versao": 1, "origem": "gerada", "topico": "f2-chain-of-thought",
+      "tipo": "multipla_escolha",
+      "enunciado": "Segundo Wei et al. (2022), sobre chain-of-thought prompting com exemplos (few-shot):",
+      "alternativas": {
+        "A": "melhora igualmente modelos de qualquer tamanho",
+        "B": "só funciona depois de fine-tuning específico",
+        "C": "o ganho aparece sobretudo em modelos grandes; em modelos pequenos pode não ajudar ou até piorar",
+        "D": "substitui a necessidade de exemplos no prompt",
+        "E": "prova que o modelo raciocina como um humano"
+      },
+      "resposta": "C", "fonte_gabarito": "tutor", "status": "rascunho",
+      "justificativa": "O paper descreve o CoT como capacidade que emerge com a escala. E é a armadilha: comportamento observável não prova mecanismo humano.",
+      "fontes": [{"rotulo": "modelo", "nota": "[F-013] a conferir antes de validar"}]
+    },
+    {
+      "id": "q-g-s01-react-01", "versao": 1, "origem": "gerada", "topico": "f3-react",
+      "tipo": "multipla_escolha",
+      "enunciado": "O que caracteriza a arquitetura ReAct?",
+      "alternativas": {
+        "A": "treinar o modelo do zero com aprendizado por reforço",
+        "B": "intercalar passos de raciocínio em texto com ações (como chamar uma ferramenta) e usar a observação devolvida para decidir o próximo passo",
+        "C": "gerar um plano completo antes e nunca revisá-lo",
+        "D": "buscar documentos uma única vez antes de responder",
+        "E": "votar entre várias respostas independentes"
+      },
+      "resposta": "B", "fonte_gabarito": "tutor", "status": "rascunho",
+      "justificativa": "Pensamento → ação → observação, em loop. C lembra Plan & Execute rígido; D, RAG simples; E, self-consistency.",
+      "fontes": [{"rotulo": "modelo", "nota": "[F-018] a conferir antes de validar"}]
+    },
+    {
+      "id": "q-g-s01-function-calling-01", "versao": 1, "origem": "gerada", "topico": "f3-tool-calling",
+      "tipo": "discursiva",
+      "enunciado": "Num sistema com function calling, quem executa a função: o modelo ou a aplicação? Descreva o ciclo, do pedido até a resposta final (2 a 3 frases).",
+      "resposta": "Modelo de resposta: a aplicação executa. Ciclo: a aplicação envia o prompt junto com as definições das ferramentas; o modelo, se decidir usar uma, devolve uma chamada estruturada (nome da função + argumentos em JSON), sem executar nada; a aplicação roda o código, devolve o resultado ao modelo, e ele gera a resposta final ou pede outra chamada. Rubrica (3): (a) quem executa = aplicação (1); (b) o modelo emite chamada estruturada com nome e argumentos, a partir das ferramentas declaradas (1); (c) o resultado volta ao modelo, que responde ou chama de novo (1).",
+      "fonte_gabarito": "tutor", "status": "validada",
+      "justificativa": "Guia da OpenAI, 'The tool calling flow': '3. Execute code on the application side with input from the tool call'; a chamada traz 'name, and JSON-encoded arguments'; passo 5: 'Receive a final response from the model (or more tool calls)'.",
+      "fontes": [{"rotulo": "ext-oficial", "url": "https://developers.openai.com/api/docs/guides/function-calling", "consultado_em": "2026-12-11", "nota": "[F-024] seções 'The tool calling flow' e 'Handling function calls' (URL antiga redireciona para esta)"}]
+    }
+  ],
+  "tentativas": [
+    {"evento_id": "t-s01-q1", "questao": "q-g-s01-backprop-01", "resposta": "B", "respondida_em": "2026-12-11T15:05:00-03:00"},
+    {"evento_id": "t-s01-q2", "questao": "q-g-s01-learning-rate-01", "resposta": null, "nao_sei": true, "respondida_em": "2026-12-11T15:05:00-03:00"},
+    {"evento_id": "t-s01-q3", "questao": "q-g-s01-attn-sqrt-dk-01", "resposta": null, "nao_sei": true, "respondida_em": "2026-12-11T15:05:00-03:00"},
+    {"evento_id": "t-s01-q4", "questao": "q-g-s01-pe-permutacao-01", "resposta": null, "nao_sei": true, "respondida_em": "2026-12-11T15:05:00-03:00"},
+    {"evento_id": "t-s01-q5", "questao": "q-g-s01-temperatura-01", "resposta": "E", "respondida_em": "2026-12-11T15:05:00-03:00"},
+    {"evento_id": "t-s01-q6", "questao": "q-g-s01-cot-escala-01", "resposta": "C", "confianca": "baixa", "respondida_em": "2026-12-11T15:05:00-03:00", "observacao": "marcada com '?'"},
+    {"evento_id": "t-s01-q7", "questao": "q-g-s01-react-01", "resposta": "B", "confianca": "baixa", "respondida_em": "2026-12-11T15:05:00-03:00", "observacao": "marcada com '?'"},
+    {"evento_id": "t-s01-q8", "questao": "q-g-s01-function-calling-01", "resposta": "a aplicação executa a função. O pedido é feito, o modelo interpreta o pedido e entende se é necessária a chamada de uma tool. Caso sim, a aplicação executa a função e envia os resultados para o modelo que gera a resposta final.", "rubrica": {"nota": 2, "maxima": 3}, "respondida_em": "2026-12-11T15:05:00-03:00", "observacao": "Rubrica: (a) 1/1, (b) 0/1 (não disse que o modelo devolve chamada estruturada com nome e argumentos, nem que as ferramentas são declaradas antes), (c) 1/1."}
+  ],
+  "erros": [
+    {"tentativa_evento": "t-s01-q2", "causa": "desconhecimento", "causa_confirmada": true, "explicacao": "Learning rate alta demais faz o passo ultrapassar o mínimo e a perda divergir.", "fonte": "modelo (a conferir em [F-001])", "acao_corretiva": "Sessão f1-descida-gradiente (semana 2)."},
+    {"tentativa_evento": "t-s01-q3", "causa": "desconhecimento", "causa_confirmada": true, "explicacao": "Divide por √dₖ porque produtos escalares grandes saturam o softmax e o gradiente some.", "fonte": "[F-004] seção 3.2.1", "acao_corretiva": "Cartão c-attn-sqrt-dk; sessão f1-atencao-multi-cabeca (semanas 3-4)."},
+    {"tentativa_evento": "t-s01-q4", "causa": "desconhecimento", "causa_confirmada": true, "explicacao": "Sem posição, a atenção não enxerga ordem: embaralhar a entrada só embaralha a saída.", "fonte": "[F-004] seções 3.2.1 e 3.5", "acao_corretiva": "Cartão c-pe-por-que-existe; sessão f1-position-encoding (semana 4)."},
+    {"tentativa_evento": "t-s01-q8", "causa": "desconhecimento", "causa_confirmada": false, "explicacao": "Faltou o elo central: o modelo não chama nada, ele escreve um pedido estruturado (nome + argumentos JSON) a partir das ferramentas declaradas.", "fonte": "[F-024] 'The tool calling flow'", "acao_corretiva": "Cartão c-function-calling-ciclo; sessão f3-tool-calling (semana 10)."}
+  ],
+  "cartoes": [
+    {"id": "c-attn-sqrt-dk", "topico": "f1-atencao-multi-cabeca", "status": "ativo",
+     "frente": "Por que a scaled dot-product attention divide QKᵀ por √dₖ?",
+     "verso": "Com dₖ grande, os produtos escalares crescem e empurram o softmax para regiões de gradiente quase zero; dividir por √dₖ compensa.",
+     "explicacao": "Vaswani et al. 2017, seção 3.2.1 ('We suspect that...': os autores apresentam como suspeita, não como prova).",
+     "fontes": [{"rotulo": "ext-oficial", "url": "https://ar5iv.labs.arxiv.org/html/1706.03762", "consultado_em": "2026-12-11", "nota": "[F-004] seção 3.2.1"}]},
+    {"id": "c-pe-por-que-existe", "topico": "f1-position-encoding", "status": "ativo",
+     "frente": "Por que o Transformer precisa de positional encoding?",
+     "verso": "Porque não tem recorrência nem convolução: sem informação de posição, a atenção não usa a ordem da sequência (embaralhar os tokens só embaralha as saídas).",
+     "explicacao": "Seção 3.5 dá o motivo; a parte entre parênteses é consequência da equação da seção 3.2.1.",
+     "fontes": [{"rotulo": "ext-oficial", "url": "https://ar5iv.labs.arxiv.org/html/1706.03762", "consultado_em": "2026-12-11", "nota": "[F-004] seções 3.2.1 e 3.5"}]},
+    {"id": "c-function-calling-ciclo", "topico": "f3-tool-calling", "status": "ativo",
+     "frente": "No function calling, o que exatamente o modelo produz, e quem executa a função?",
+     "verso": "O modelo produz uma chamada estruturada (nome da função + argumentos em JSON), escolhida entre as ferramentas declaradas; a aplicação executa e devolve o resultado ao modelo, que responde ou pede outra chamada.",
+     "explicacao": "Guia da OpenAI, 'The tool calling flow', passos 1 a 5.",
+     "fontes": [{"rotulo": "ext-oficial", "url": "https://developers.openai.com/api/docs/guides/function-calling", "consultado_em": "2026-12-11", "nota": "[F-024]"}]}
+  ]
+}

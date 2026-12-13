@@ -13,6 +13,22 @@
 
 ---
 
+## 📅 Rotina diária e simulados (desde 2026-12-14)
+
+Método adaptado do projeto `abdi-concurso`: estudo todo dia, simulado todo sábado, tudo registrado.
+
+| Quando | Duração | O quê |
+| --- | --- | --- |
+| Seg a qui | 30 min | Sessão de tópico: recordação → pré-teste → aula → fechamento → registro |
+| Sex | 30 min | Consolidação: cartões, refazer erros da semana, Mapa da ignorância |
+| Sáb | 60 + 30 min | Simulado (objetivas + discursivas com rubrica) e correção |
+
+- Método: [docs/rotina-de-estudo.md](docs/rotina-de-estudo.md) · Plano: [planos/plano-mestrado-v1.md](planos/plano-mestrado-v1.md) · CLI: [docs/sistema.md](docs/sistema.md)
+- Para começar uma sessão, abra o Claude Code neste repositório e escreva **"bora"**. No sábado, **"simulado"**.
+- Estado do estudo: `python scripts/estudos.py diagnostico` · cartões do dia: `python scripts/estudos.py revisar`
+
+---
+
 ## 📚 Estrutura
 
 ```
